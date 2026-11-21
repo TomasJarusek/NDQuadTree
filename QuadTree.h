@@ -17,10 +17,10 @@ template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH = -1, typename
 class QuadTreeNode;
 
 
-// N-dimensional Quad tree.
+// N-dimensional Quadtree.
 // Space partitioning data structure that performs insertion, deletion, and querying with time complexity of O(log(n)).
 // https://en.wikipedia.org/wiki/Quadtree (2D), https://en.wikipedia.org/wiki/Octree (3D)
-// This implementation also includes the option of querying closest elements and elements intersecting ray.
+// This implementation also includes the option of querying N closest elements and elements intersecting ray.
 // Tree can be constructed in any dimension (DIM) higher than 0.
 // Leaf nodes can hold up to MAX_CAP elements (MAX_CAP >= 1).
 // Quad tree can hold objects of any type (objT).
@@ -38,7 +38,7 @@ private:
 	PointerManager_Unlimited<QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>> nodePointerManager;
 	PointerManager_Unlimited<QuadTreeElement<DIM, objT, coordT>> elementPointerManager;
 
-	// Element cache used for quad tree operations. It is created here to avoid its realocation for each operation.
+	// Element cache used for quad tree operations. It is created here to avoid its reallocation for each operation.
 	std::vector<QuadTreeElement<DIM, objT, coordT>*> elementCache;
 
 	// Unique identifier for the next distance query. Starts at one.
@@ -110,7 +110,7 @@ public:
 	// When other elements occupy the same coordinates as the element that is to be deleted,
 	// then the id will be used to find the correct one. If the id is not specified, then
 	// EVERY POINT element will be deleted from said coordinates. If there are duplicate
-	// ids, then the behaviour is undefined.
+	// ids, then the behavior is undefined.
 	template<typename... Args>
 	bool DeletePointElement(long long int id, Args... coordinates);
 
@@ -127,7 +127,7 @@ public:
 	// When other elements occupy the same coordinates as the element that is to be deleted,
 	// then the id will be used to find the correct one. If the id is not specified, then
 	// EVERY ND element with MATCHING BOUNDARIES will be deleted from said coordinates.
-	// If there are duplicate ids, then the behaviour is undefined.
+	// If there are duplicate ids, then the behavior is undefined.
 	template<typename... Args>
 	bool DeleteNDElement(long long int id, Args... boundaries);
 
@@ -230,7 +230,7 @@ public:
 	// with their squared distance to the query point. They are ordered from closest to farthest.
 	// Additional info:
 	// When multiple elements occupy the same coordinates, but the algorithm is at the cut off point, then random elements are chosen from them.
-	// If the number of elements in the tree is lower than the requested amount, then the requested amount won't be fullfiled.
+	// If the number of elements in the tree is lower than the requested amount, then the requested amount won't be fulfilled.
 	// For ND elements, distance to their midpoint is considered for the calculations, not bounding box.
 	template<typename... Args>
 	std::vector<std::pair<coordT, objT>> QueryNClosestElements(size_t count, coordT step, Args... coordinates);
@@ -276,7 +276,7 @@ public:
 	// Vector containing the objects stored inside intersecting elements.
 	// Additional info:
 	// Only implemented for 2D and 3D.
-	// If ray edge of vertex touches an elements, it is still considered an intersection.
+	// If ray touches an element, it is still considered an intersection.
 	// Epsilon value is used in calculations to mitigate the effects of numerical precision limits.
 	// IMPORTANT - Works only for point elements (inserted as point elements) and non degenerate ND elements.
 	template<typename... Args>
@@ -313,7 +313,7 @@ public:
 
 private:
 
-	// Calculates start and end radius for distace query.
+	// Calculates start and end radius for distance query.
 	std::pair<coordT, coordT> CalculateStartAndEndRadiusForDistanceQuery(const std::array<coordT, DIM>& queryCoordinates) const;
 };
 
@@ -511,7 +511,7 @@ bool QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::DeletePointElement(long lo
 
 	// Reset element cache.
 	this->elementCache.clear();
-	// Try to delele the element from the internal structure.
+	// Try to delete the element from the internal structure.
 	const bool deletionSuccess = this->mainNode->DeleteElement(this->elementCache, id, midpoint, boundaries, true);
 
 	// If any elements were deleted, they are now deallocated.
@@ -552,7 +552,7 @@ bool QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::DeleteNDElement(long long 
 
 	// Reset element cache.
 	this->elementCache.clear();
-	// Try to delele the element from the internal structure.
+	// Try to delete the element from the internal structure.
 	const bool deletionSuccess = this->mainNode->DeleteElement(this->elementCache, id, midpoint, boundariesArray, false);
 
 	// If any elements were deleted, they are now deallocated.
@@ -598,10 +598,10 @@ std::vector<objT> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::DeleteAndRetu
 
 	// Reset element cache.
 	this->elementCache.clear();
-	// Try to delele the element from the internal structure.
+	// Try to delete the element from the internal structure.
 	const bool deletionSuccess = this->mainNode->DeleteElement(this->elementCache, id, midpoint, boundaries, true);
 
-	// If any elements were deleted, their objects are now transfered to the return vector. Then they are deallocated.
+	// If any elements were deleted, their objects are now transferred to the return vector. Then they are deallocated.
 	if (deletionSuccess == true)
 	{
 		for (size_t i = 0; i < this->elementCache.size(); ++i)
@@ -647,10 +647,10 @@ std::vector<objT> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::DeleteAndRetu
 
 	// Reset element cache.
 	this->elementCache.clear();
-	// Try to delele the element from the internal structure.
+	// Try to delete the element from the internal structure.
 	const bool deletionSuccess = this->mainNode->DeleteElement(this->elementCache, id, midpoint, boundariesArray, false);
 
-	// If any elements were deleted, their objects are now transfered to the return vector. Then they are deallocated.
+	// If any elements were deleted, their objects are now transferred to the return vector. Then they are deallocated.
 	if (deletionSuccess == true)
 	{
 		for (size_t i = 0; i < this->elementCache.size(); ++i)
@@ -860,7 +860,7 @@ std::vector<objT> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::PointQueryAnd
 
 		if (this->mainNode->DeleteElement(this->elementCache, element->id, element->midpoint, element->boundaries, element->isPoint) == false)
 		{
-			throw std::logic_error("Internal error occured during deletion in PointQueryAndDelete().");
+			throw std::logic_error("Internal error occurred during deletion in PointQueryAndDelete().");
 		}
 
 		this->elementPointerManager.Delete(element);
@@ -916,7 +916,7 @@ std::vector<objT> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::NDQueryAndDel
 
 		if (this->mainNode->DeleteElement(this->elementCache, element->id, element->midpoint, element->boundaries, element->isPoint) == false)
 		{
-			throw std::logic_error("Internal error occured during deletion in PointQueryAndDelete().");
+			throw std::logic_error("Internal error occurred during deletion in PointQueryAndDelete().");
 		}
 
 		this->elementPointerManager.Delete(element);
@@ -936,7 +936,7 @@ std::optional<std::pair<coordT, objT>> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, c
 
 	if (step <= static_cast<coordT>(0.0))
 	{
-		throw std::logic_error("Value of interation step has to be positive.");
+		throw std::logic_error("Value of iteration step has to be positive.");
 	}
 
 	const std::array<coordT, DIM> queryCoordinates = {coordinates...};
@@ -1004,7 +1004,7 @@ std::vector<std::pair<coordT, objT>> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coo
 
 	if (step <= static_cast<coordT>(0.0))
 	{
-		throw std::logic_error("Value of interation step has to be positive.");
+		throw std::logic_error("Value of iteration step has to be positive.");
 	}
 
 	// Coordinates are unpacked into an array.
@@ -1079,7 +1079,7 @@ std::vector<std::pair<coordT, objT>> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coo
 	// elements in the cache remaining, it means that the tree was fully iterated through, but
 	// because of the radius constraint, the elements weren't put into the return vector.
 	// But because we know now that there aren't any more elements to consider, the rest
-	// can be transfered as well.
+	// can be transferred as well.
 	while (this->elementCache.empty() == false && returnVector.size() < count)
 	{
 		returnVector.emplace_back(this->elementCache.front()->squaredDistance, this->elementCache.front()->object);
@@ -1093,7 +1093,7 @@ std::vector<std::pair<coordT, objT>> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coo
 
 template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 template<typename... Args>
-std::vector<std::pair<coordT, objT>>QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::QueryElementsWithinRadius(coordT radius, Args... coordinates)
+std::vector<std::pair<coordT, objT>> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::QueryElementsWithinRadius(coordT radius, Args... coordinates)
 {
 	static_assert(sizeof... (coordinates) == DIM, "Distance radius query requires one coordinate for each axis/dimensions.");
 	static_assert((... && std::is_same_v<Args, coordT>) == true, "All coordinate arguments must be of the coordinate type (coordT) specified in class template.");
@@ -1156,7 +1156,7 @@ std::optional<std::pair<coordT, objT>> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, c
 
 	if (step <= static_cast<coordT>(0.0))
 	{
-		throw std::logic_error("Value of interation step has to be positive.");
+		throw std::logic_error("Value of iteration step has to be positive.");
 	}
 
 	const std::array<coordT, DIM> queryCoordinates = {coordinates...};
@@ -1216,7 +1216,7 @@ std::optional<std::pair<coordT, objT>> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, c
 	{
 		if (this->mainNode->DeleteElement(this->elementCache, foundClosestElement->id, foundClosestElement->midpoint, foundClosestElement->boundaries, foundClosestElement->isPoint) == false)
 		{
-			throw std::logic_error("Internal error occured during deletion in QueryClosestElementAndDelete().");
+			throw std::logic_error("Internal error occurred during deletion in QueryClosestElementAndDelete().");
 		}
 
 		this->elementPointerManager.Delete(foundClosestElement);
@@ -1236,7 +1236,7 @@ std::vector<std::pair<coordT, objT>> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coo
 
 	if (step <= static_cast<coordT>(0.0))
 	{
-		throw std::logic_error("Value of interation step has to be positive.");
+		throw std::logic_error("Value of iteration step has to be positive.");
 	}
 
 	const std::array<coordT, DIM> queryCoordinates = {coordinates...};
@@ -1312,7 +1312,7 @@ std::vector<std::pair<coordT, objT>> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coo
 
 		if (this->mainNode->DeleteElement(this->elementCache, element->id, element->midpoint, element->boundaries, element->isPoint) == false)
 		{
-			throw std::logic_error("Internal error occured during deletion in QueryNClosestElementsAndDelete().");
+			throw std::logic_error("Internal error occurred during deletion in QueryNClosestElementsAndDelete().");
 		}
 
 		this->elementPointerManager.Delete(element);
@@ -1376,7 +1376,7 @@ std::vector<std::pair<coordT, objT>> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coo
 
 		if (this->mainNode->DeleteElement(this->elementCache, element->id, element->midpoint, element->boundaries, element->isPoint) == false)
 		{
-			throw std::logic_error("Internal error occured during deletion in QueryNClosestElementsAndDelete().");
+			throw std::logic_error("Internal error occurred during deletion in QueryNClosestElementsAndDelete().");
 		}
 
 		this->elementPointerManager.Delete(element);
@@ -1502,7 +1502,7 @@ std::vector<objT> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::RayQueryAndDe
 
 		if (this->mainNode->DeleteElement(this->elementCache, element->id, element->midpoint, element->boundaries, element->isPoint) == false)
 		{
-			throw std::logic_error("Internal error occured during deletion in RayQueryAndDelete().");
+			throw std::logic_error("Internal error occurred during deletion in RayQueryAndDelete().");
 		}
 
 		this->elementPointerManager.Delete(element);
@@ -1556,7 +1556,7 @@ bool QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::ValidateTree() const
 	std::array<bool, DIM> isOnMaxSide;
 	isOnMaxSide.fill(false);
 
-	// Recursively validate the node structructe starting from the main node.
+	// Recursively validate the node structure starting from the main node.
 	return this->mainNode->ValidateNode(isOnMaxSide);
 }
 
@@ -1574,7 +1574,7 @@ std::pair<coordT, coordT> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::Calcu
 		// Query coordinates are outside the tree boundary. In this case, we want the first query to start
 		// at the position where it touches the closest boundary of the tree and we want the last query to
 		// end at the position where it touches the farthest boundary of the tree. This way, we are not
-		// wasting time performing queries that don't interset the tree's main node.
+		// wasting time performing queries that don't intersect the tree's main node.
 
 		// Values are going to be calculated dimension by dimension.
 		for (size_t i = 0; i < DIM; ++i)
@@ -1877,7 +1877,7 @@ private:
 	void RecalculateExtendedBoundariesAfterElementInsertion(QuadTreeElement<DIM, objT, coordT>* element);
 
 	// Inserts an element into this leaf node. Leaf node can be split in the process.
-	// All variables inside this node and its potential subnotes are valid after the insertion.
+	// All variables inside this node and its potential subnodes are valid after the insertion.
 	void InsertElementIntoThisLeafNode(QuadTreeElement<DIM, objT, coordT>* element, int& elementCountChange, int& uniqueElementCountChange);
 
 	// After element is inserted into a (before insertion) leaf node, this function then can be called
@@ -1893,10 +1893,10 @@ private:
 	// Tests if not a leaf node can be merged.
 	bool CanNodeBeMerged() const;
 
-	// Recalculates extended bundaries after a node is merged.
+	// Recalculates extended boundaries after a node is merged.
 	void RecalculateExtendedBoundariesAfterMerge();
 
-	// Merges not a leaf node. Subnodes are dealocated.
+	// Merges not a leaf node. Subnodes are deallocated.
 	void MergeNode();
 
 	// After an element is removed and merging of nodes is done, this then
@@ -2169,7 +2169,7 @@ bool QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::RelocateElement(std::v
 		return false;
 	}
 
-	// Procsessing is different if the current and new midpoint belong to the same leaf node.
+	// Processing is different if the current and new midpoint belong to the same leaf node.
 	if (existingLeafNode == reinsertNode)
 	{
 		// No postprocessing after removal is necessary.
@@ -2310,7 +2310,7 @@ bool QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::RelocateElement(std::v
 		// where the element was reinserted. Let's say that the reinsert node has two elements (MAX_CAP == 1)
 		// and the subnodes are further divided because the two elements are close to each other.
 		// If one element is going to be relocated on top the other one, the whole tree is going to collapse.
-		// But this can only happen if both elements are in the leafs next to each other (they share parent node),
+		// But this can only happen if both elements are in the leaves next to each other (they share parent node),
 		// so it is going to be handled by the merge starting from the leaf node containing current midpoint.
 		// They cannot be further apart, because then the nodes wouldn't be split in the first place.
 		// So now the handling of the reinsert node (and the nodes above) can begin.
@@ -2376,7 +2376,7 @@ void QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::LocationQuery_Unordere
 			for (size_t i = 0; i < this->storedElements.size(); ++i)
 			{
 				// Even if element is a point, the check has the same complexity (two comparisons per dimension) as ND element.
-				// And because point element's boundaries field is filled, we can use the same funtion as for ND element.
+				// And because point element's boundaries field is filled, we can use the same function as for ND element.
 				if (DoAxisAlignedNDVolumesIntersect<DIM>(queryBoundaries, this->storedElements[i]->boundaries) == true)
 				{
 					elementCache.push_back(this->storedElements[i]);
@@ -2409,7 +2409,7 @@ void QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::LocationQuery_Ordered(
 					elementCache.push_back(this->storedElements[i]);
 
 					// Element cache heap structure is maintained.
-					this->storedElements[i]->squaredDistance = CalculateSquaredEuclidianDistanceBetweenPoints(this->storedElements[i]->midpoint, queryCoordinates);
+					this->storedElements[i]->squaredDistance = CalculateSquaredEuclideanDistanceBetweenPoints(this->storedElements[i]->midpoint, queryCoordinates);
 					std::push_heap(elementCache.begin(), elementCache.end(), [](QuadTreeElement<DIM, objT, coordT>* firstElement, QuadTreeElement<DIM, objT, coordT>* secondElement){return firstElement->squaredDistance > secondElement->squaredDistance;});
 				}
 			}
@@ -2423,13 +2423,13 @@ void QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::DistanceQuerySingleIte
 	if (this->distanceQueryId != paramDistanceQueryId && DoAxisAlignedNDVolumesIntersect<DIM>(queryBoundaries, this->extendedBoundaries) == true)
 	{
 		// This node was not yet (fully) searched through (distance query id is not the same) AND
-		// the node intersets the query window. This means that the search will be performed in this node.
+		// the node intersects the query window. This means that the search will be performed in this node.
 
 		if (this->divided == true)
 		{
 			// Node is divided. Query is going to be delegated to its subnodes.
 
-			// Assumme that all subnodes were already fully searched through.
+			// Assume that all subnodes were already fully searched through.
 			bool allSubnodesSearchedThrough = true;
 
 			for (size_t i = 0; i < Pow<2, DIM>::value; ++i)
@@ -2463,7 +2463,7 @@ void QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::DistanceQuerySingleIte
 					// So it will be checked now to see if it intersects the current query window.
 
 					// Even if element is a point, the check has the same complexity (two comparisons per dimension) as ND element.
-					// And because point element's boundaries field is filled, we can use the same funtion as for ND element.
+					// And because point element's boundaries field is filled, we can use the same function as for ND element.
 					if (DoAxisAlignedNDVolumesIntersect<DIM>(queryBoundaries, this->storedElements[i]->boundaries) == true)
 					{
 						// Element intersects the current query window, so it will be pushed into the result cache.
@@ -2471,7 +2471,7 @@ void QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::DistanceQuerySingleIte
 
 						elementCache.push_back(this->storedElements[i]);
 			
-						this->storedElements[i]->squaredDistance = CalculateSquaredEuclidianDistanceBetweenPoints(this->storedElements[i]->midpoint, queryCoordinates);
+						this->storedElements[i]->squaredDistance = CalculateSquaredEuclideanDistanceBetweenPoints(this->storedElements[i]->midpoint, queryCoordinates);
 						std::push_heap(elementCache.begin(), elementCache.end(), [](QuadTreeElement<DIM, objT, coordT>* firstElement, QuadTreeElement<DIM, objT, coordT>* secondElement){return firstElement->squaredDistance > secondElement->squaredDistance;});
 
 						// Element is now processed, so the distance query id is set and the counter is incremented.
@@ -2621,7 +2621,7 @@ bool QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::ValidateNode(std::arra
 
 	// General validation.
 
-	// 1) Extendd boundaries are always bigger then base boundaries.
+	// 1) Extended boundaries are always bigger then base boundaries.
 	for (size_t i = 0; i < DIM; ++i)
 	{
 		if (this->boundaries[2*i] < extendedBoundaries[2*i])
@@ -2989,7 +2989,7 @@ void QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::InsertElementIntoThisL
 		// In that case, the capacity is not taken into account and element is inserted.
 
 		// If this is the first usage of storedElements vector, then MAX_CAP + 2(arbitrary overhang because of elements possibly occupying the same coordinates)
-		// capacity is allocated at once. This is done to minimize reallocations. Testing showed that insertion performace improved by ~10% for 5-10 MAX_CAP.
+		// capacity is allocated at once. This is done to minimize reallocations. Testing showed that insertion performance improved by ~10% for 5-10 MAX_CAP.
 		if (this->storedElements.capacity() == 0)
 		{
 			this->storedElements.reserve(MAX_CAP + 2);
@@ -3010,7 +3010,7 @@ void QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::InsertElementIntoThisL
 			// Option two. No element with the same coordinates exists and node has free capacity. Element is inserted.
 
 		    // If this is the first usage of storedElements vector, then MAX_CAP + 2(arbitrary overhang because of elements possibly occupying the same coordinates)
-		    // capacity is allocated at once. This is done to minimize reallocations. Testing showed that insertion performace improved by ~10% for ~5-10 MAX_CAP.
+		    // capacity is allocated at once. This is done to minimize reallocations. Testing showed that insertion performance improved by ~10% for ~5-10 MAX_CAP.
 			if (this->storedElements.capacity() == 0)
 			{
 				this->storedElements.reserve(MAX_CAP + 2);

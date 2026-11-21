@@ -49,9 +49,9 @@ void SplitAndSaveParameterPackIntoArrays_SequenceGenerator(std::array<T, N>& fir
 
 // Helper geometric functions.
 
-// Calculates squared euclidian distance from one point to another point in any dimension.
+// Calculates squared euclidean distance from one point to another point in any dimension.
 template<size_t DIM, typename coordT>
-coordT CalculateSquaredEuclidianDistanceBetweenPoints(const std::array<coordT, DIM>& firstPoint, const std::array<coordT, DIM>& secondPoint)
+coordT CalculateSquaredEuclideanDistanceBetweenPoints(const std::array<coordT, DIM>& firstPoint, const std::array<coordT, DIM>& secondPoint)
 {
 	coordT squaredDistance = static_cast<coordT>(0.0);
 
@@ -63,9 +63,9 @@ coordT CalculateSquaredEuclidianDistanceBetweenPoints(const std::array<coordT, D
 	return squaredDistance;
 }
 
-// Returns true if two axis aligned N-dimensional volumes intersect. Touch is also considered as an intersection.
-// 1D) Line segment intersection (both on single line).
-// 2D) Rectange intersection.
+// Returns true if two axis aligned N-dimensional volumes intersect. Touch is also considered an intersection.
+// 1D) Line segment intersection (both on a single line).
+// 2D) Rectangle intersection.
 // 3D) Rectangular cuboid intersection.
 // ....
 template<size_t DIM, typename coordT>
@@ -117,7 +117,7 @@ template<typename coordT>
 std::optional<coordT> CalculateLineHorizontalLineIntersectionPoint_2D_X(coordT fLFPX, coordT fLFPY, coordT fLSPX, coordT fLSPY, coordT sLFPX, coordT sLFPY, coordT sLSPX, coordT sLSPY, coordT epsilon)
 {
 	// https://en.wikipedia.org/wiki/Line–line_intersection
-	// Simplifed version of a generic line-line intersection point calculation.
+	// Simplified version of a generic line-line intersection point calculation.
 	// Second line is horizontal, so sLFPY == sLSPY. This makes some of the terms zero.
 	// Also, this only returns the value of intersection point for X, because Y == sLFPY == sLSPY.
 
@@ -142,7 +142,7 @@ template<typename coordT>
 std::optional<coordT> CalculateLineVerticalLineIntersectionPoint_2D_Y(coordT fLFPX, coordT fLFPY, coordT fLSPX, coordT fLSPY, coordT sLFPX, coordT sLFPY, coordT sLSPX, coordT sLSPY, coordT epsilon)
 {
 	// https://en.wikipedia.org/wiki/Line–line_intersection
-	// Simplifed version of a generic line-line intersection point calculation.
+	// Simplified version of a generic line-line intersection point calculation.
 	// Second line is vertical, so sLFPX == sLSPX. This makes some of the terms zero.
 	// Also, this only returns the value of intersection point for Y, because X == sLFPX == sLSPX.
 
@@ -161,8 +161,8 @@ std::optional<coordT> CalculateLineVerticalLineIntersectionPoint_2D_Y(coordT fLF
 	return returnPoint;
 }
 
-// Returns true is 2D line intersects rectange.
-// IMPORTANT - Works only for non-degenrate rectangles.
+// Returns true is 2D line intersects rectangle.
+// IMPORTANT - Works only for non-degenerate rectangles.
 template<typename coordT>
 bool DoesLineIntersectRectangle_2D(coordT lineFirstPointX, coordT lineFirstPointY, coordT lineSecondPointX, coordT lineSecondPointY, coordT rectangleBoundaryMinX, coordT rectangleBoundaryMaxX, coordT rectangleBoundaryMinY, coordT rectangleBoundaryMaxY, coordT epsilon)
 {
@@ -406,7 +406,7 @@ std::optional<std::pair<coordT, coordT>> CalculateLineYZPlaneIntersectionPoint_3
 }
 
 // Returns true is 3D line intersects rectangular cuboid.
-// IMPORTANT - Works only for non-degenrate rectangular cuboids.
+// IMPORTANT - Works only for non-degenerate rectangular cuboids.
 template<typename coordT>
 bool DoesLineIntersectRectangularCuboid_3D(coordT lineFirstPointX, coordT lineFirstPointY, coordT lineFirstPointZ, coordT lineSecondPointX, coordT lineSecondPointY, coordT lineSecondPointZ, coordT cuboidBoundaryMinX, coordT cuboidBoundaryMaxX, coordT cuboidBoundaryMinY, coordT cuboidBoundaryMaxY, coordT cuboidBoundaryMinZ, coordT cuboidBoundaryMaxZ, coordT epsilon)
 {

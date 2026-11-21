@@ -2179,7 +2179,7 @@ bool QuadTreeTester::TestDistanceQueries(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH,
 				// Only elements inside bounds are considered.
 				if (elementOutsideBounds == false)
 				{
-					returnVector.emplace_back(CalculateSquaredEuclidianDistanceBetweenPoints(queryPoint, element.coordinates), element.object);
+					returnVector.emplace_back(CalculateSquaredEuclideanDistanceBetweenPoints(queryPoint, element.coordinates), element.object);
 				}
 			}
 		}

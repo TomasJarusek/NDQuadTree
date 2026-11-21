@@ -8,7 +8,7 @@
 // Class that simulates and manages dynamic memory in order to improve performance.
 // This static version internally creates a fixed size array (size N) of objects of type T.
 // Instead of using new to allocate an object, the Create() method can be called instead.
-// It returns an adress of a free element in the array. The usage of heap is thus avoided.
+// It returns an address of a free element in the array. The usage of heap is thus avoided.
 // Then, instead of using delete to deallocate an object, the Delete() method can be called instead.
 // It frees the array element, so the memory can be reused.
 template<typename T, size_t N>
@@ -145,7 +145,7 @@ template<typename T, size_t N>
 void PointerManager_Static<T, N>::Delete(T* pointerToDelete)
 {
 	// Destructor is called manually for the pointer's object,
-	// so the behaviour stays the same as with the standard delete usage.
+	// so the behavior stays the same as with the standard delete usage.
 	pointerToDelete->~T();
 
 	// Index of the object (that is now free) in the object array can be calculated
@@ -238,7 +238,7 @@ public:
 	PointerManager_Unlimited(PointerManager_Unlimited&& pointerManager) noexcept;
 	PointerManager_Unlimited& operator=(PointerManager_Unlimited&& pointerManager) noexcept;
 
-	// Pointer preallocation.
+	// Pointer pre-allocation.
 	void Preallocate(const size_t pointersCount);
 
 	// Pointer acquisition.
@@ -325,7 +325,7 @@ template<typename T>
 void PointerManager_Unlimited<T>::Delete(T* pointerToDelete)
 {
 	// Destructor is called manually for the pointer's object,
-	// so the behaviour stays the same as with the standard delete usage.
+	// so the behavior stays the same as with the standard delete usage.
 	pointerToDelete->~T();
 
 	this->unusedPointers.push_back(pointerToDelete);
