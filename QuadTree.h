@@ -23,7 +23,7 @@ class QuadTreeNode;
 // This implementation also includes the option of querying N closest elements and elements intersecting ray.
 // Tree can be constructed in any dimension (DIM) higher than 0.
 // Leaf nodes can hold up to MAX_CAP elements (MAX_CAP >= 1).
-// Quad tree can hold objects of any type (objT).
+// Quadtree can hold objects of any type (objT).
 // Maximum depth (MAX_DEPTH) can be set to limit tree division (MAX_DEPTH < 0 means there is no limit (default value)).
 // Type of coordinates is specified by coordT (double by default).
 template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH = -1, typename coordT = double>
@@ -31,14 +31,14 @@ class QuadTree
 {
 private:
 
-	// Main node of internal quad tree structure.
+	// Main node of internal quadtree structure.
 	QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>* mainNode;
 
 	// Pointer managers that facilitate the reuse of allocated memory.
 	PointerManager_Unlimited<QuadTreeNode<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>> nodePointerManager;
 	PointerManager_Unlimited<QuadTreeElement<DIM, objT, coordT>> elementPointerManager;
 
-	// Element cache used for quad tree operations. It is created here to avoid its reallocation for each operation.
+	// Element cache used for quadtree operations. It is created here to avoid its reallocation for each operation.
 	std::vector<QuadTreeElement<DIM, objT, coordT>*> elementCache;
 
 	// Unique identifier for the next distance query. Starts at one.
@@ -50,7 +50,7 @@ private:
 public:
 
 	// Default constructor.
-	// Creates quad tree without a main node, which makes it unusable.
+	// Creates quadtree without a main node, which makes it unusable.
 	QuadTree();
 	// Constructor.
 	// Takes in 2 arguments per axis/dimension (2*DIM) of type coordT, which represent the boundaries of the tree.
@@ -288,7 +288,7 @@ public:
 	template<typename... Args>
 	std::vector<objT> RayQueryAndDelete(Args... coordinates);
 
-	// Removes all elements from the quad tree.
+	// Removes all elements from the quadtree.
 	void Clear();
 
 	// Returns the number of stored elements.
@@ -375,8 +375,14 @@ template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coor
 QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::QuadTree(QuadTree&& quadTree) noexcept : nodePointerManager(std::move(quadTree.nodePointerManager)), elementPointerManager(std::move(quadTree.elementPointerManager))
 {
 	this->mainNode = quadTree.mainNode;
-	// Because pointer managers were moved to a different memory location, the pointers inside the main node have to be updated.
-	this->mainNode->UpdatePointerManagers(&this->nodePointerManager, &this->elementPointerManager);
+
+	// Can be a nullptr if an empty quadtree is given.
+	if (this->mainNode != nullptr)
+	{
+		// Because pointer managers were moved to a different memory location, the pointers inside the main node have to be updated.
+		this->mainNode->UpdatePointerManagers(&this->nodePointerManager, &this->elementPointerManager);
+	}
+
 	quadTree.mainNode = nullptr;
 
 	this->distanceQueryId = quadTree.distanceQueryId;
@@ -385,6 +391,12 @@ QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::QuadTree(QuadTree&& quadTree) n
 template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::operator=(const QuadTree& quadTree)
 {
+	// If a quadtree would be assigned to itself, a Create() function would be called on a nullptr.
+	if (this == &quadTree)
+	{
+		return *this;
+	}
+
 	// Main node can be nullptr when the tree is default constructed or after a move.
 	this->nodePointerManager.Delete_Nullptr(this->mainNode);
 
@@ -399,6 +411,12 @@ QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& QuadTree<DIM, MAX_CAP, objT, MA
 template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::operator=(QuadTree&& quadTree) noexcept
 {
+	// If a quadtree would be moved to itself, a Create() function would be called on a nullptr.
+	if (this == &quadTree)
+	{
+		return *this;
+	}
+
 	// Main node can be nullptr when the tree is default constructed or after a move.
 	this->nodePointerManager.Delete_Nullptr(this->mainNode);
 
@@ -406,8 +424,14 @@ QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& QuadTree<DIM, MAX_CAP, objT, MA
 	this->elementPointerManager = std::move(quadTree.elementPointerManager);
 
 	this->mainNode = quadTree.mainNode;
-	// Because pointer managers were moved to a different memory location, the pointers inside the main node have to be updated.
-	this->mainNode->UpdatePointerManagers(&this->nodePointerManager, &this->elementPointerManager);
+
+	// Can be a nullptr if an empty quadtree is given.
+	if (this->mainNode != nullptr)
+	{
+		// Because pointer managers were moved to a different memory location, the pointers inside the main node have to be updated.
+		this->mainNode->UpdatePointerManagers(&this->nodePointerManager, &this->elementPointerManager);
+	}
+
 	quadTree.mainNode = nullptr;
 
 	this->distanceQueryId = quadTree.distanceQueryId;
@@ -435,7 +459,7 @@ bool QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::InsertPointElement(long lo
 		boundaries[2*i + 1] = midpoint[i];
 	}
 
-	// Check that the new element's midpoint is within the bounds of a main quad tree node.
+	// Check that the new element's midpoint is within the bounds of a main quadtree node.
 	if (this->mainNode->DoesMidpointBelongToMainNode(midpoint) == false)
 	{
 		return false;
@@ -473,7 +497,7 @@ bool QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::InsertNDElement(long long 
 		midpoint[i] = (boundariesArray[2*i] + boundariesArray[2*i + 1])/2.0;
 	}
 
-	// Check that the new element's midpoint is within the bounds of a main quad tree node.
+	// Check that the new element's midpoint is within the bounds of a main quadtree node.
 	if (this->mainNode->DoesMidpointBelongToMainNode(midpoint) == false)
 	{
 		return false;
@@ -503,7 +527,7 @@ bool QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::DeletePointElement(long lo
 		boundaries[2*i + 1] = midpoint[i];
 	}
 
-	// Check that the midpoint is within the bounds of a main quad tree node.
+	// Check that the midpoint is within the bounds of a main quadtree node.
 	if (this->mainNode->DoesMidpointBelongToMainNode(midpoint) == false)
 	{
 		return false;
@@ -544,7 +568,7 @@ bool QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::DeleteNDElement(long long 
 		midpoint[i] = (boundariesArray[2*i] + boundariesArray[2*i + 1])/2.0;
 	}
 
-	// Check that the midpoint is within the bounds of a main quad tree node.
+	// Check that the midpoint is within the bounds of a main quadtree node.
 	if (this->mainNode->DoesMidpointBelongToMainNode(midpoint) == false)
 	{
 		return false;
@@ -587,7 +611,7 @@ std::vector<objT> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::DeleteAndRetu
 	// Vector containing deleted objects.
 	std::vector<objT> returnObjects;
 
-	// Check that the midpoint is within the bounds of a main quad tree node.
+	// Check that the midpoint is within the bounds of a main quadtree node.
 	if (this->mainNode->DoesMidpointBelongToMainNode(midpoint) == false)
 	{
 		return returnObjects;
@@ -636,7 +660,7 @@ std::vector<objT> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::DeleteAndRetu
 	// Vector containing deleted objects.
 	std::vector<objT> returnObjects;
 
-	// Check that the midpoint is within the bounds of a main quad tree node.
+	// Check that the midpoint is within the bounds of a main quadtree node.
 	if (this->mainNode->DoesMidpointBelongToMainNode(midpoint) == false)
 	{
 		return returnObjects;
@@ -689,7 +713,7 @@ bool QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::RelocatePointElement(long 
 		newBoundaries[2*i + 1] = newMidpoint[i];
 	}
 
-	// Check that the new midpoint is within the bounds of a main quad tree node.
+	// Check that the new midpoint is within the bounds of a main quadtree node.
 	if (this->mainNode->DoesMidpointBelongToMainNode(newMidpoint) == false)
 	{
 		return false;
@@ -724,7 +748,7 @@ bool QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::RelocateNDElement(long lon
 		newMidpoint[i] = (newBoundaries[2*i] + newBoundaries[2*i + 1])/2.0;
 	}
 
-	// Check that the new midpoint is within the bounds of a main quad tree node.
+	// Check that the new midpoint is within the bounds of a main quadtree node.
 	if (this->mainNode->DoesMidpointBelongToMainNode(newMidpoint) == false)
 	{
 		return false;
@@ -1655,7 +1679,7 @@ std::pair<coordT, coordT> QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>::Calcu
 //---------------------------------------------------------------------------------------------------------------
 //---------------------------------------------------------------------------------------------------------------
 
-// Single element contained in the quad tree structure node.
+// Single element contained in the quadtree structure node.
 template<size_t DIM, typename objT, typename coordT>
 class QuadTreeElement
 {
@@ -1732,7 +1756,7 @@ QuadTreeElement<DIM, objT, coordT>::~QuadTreeElement()
 //---------------------------------------------------------------------------------------------------------------
 //---------------------------------------------------------------------------------------------------------------
 
-// Quad tree node.
+// Quadtree node.
 template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 class QuadTreeNode
 {
