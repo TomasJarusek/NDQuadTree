@@ -7,12 +7,12 @@
 #include "QuadTree.h"
 
 
-// Contains automatic tests for the quad tree class.
+// Contains automatic tests for the quadtree class.
 class QuadTreeTester
 {
 public:
 
-	// Test element structure that is used to keep track of stored elements that are inside a quad tree externaly.
+	// Test element structure that is used to keep track of stored elements that are inside a quadtree externally.
 	template<size_t DIM, typename objT, typename coordT = double>
 	struct TestElement
 	{
@@ -46,7 +46,7 @@ public:
 	template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT, size_t N>
 	void InsertionWrapper_SequenceGenerator(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, long long int& id, objT& object, std::array<coordT, N>& parameterArray) const;
 
-	// Function expects empty SQUARE quad tree and empty vector of batches of test elements.
+	// Function expects empty SQUARE quadtree and empty vector of batches of test elements.
 	// Elements are going to be inserted using several strategies.
 	// 1) Insertion of floor(elementCount^(1/DIM))^DIM elements into an ordered axis aligned grid (from min to max boundary value).
 	//    - 1 point element with id, 1 ND element with id, 2 point elements without id, 2 ND elements without id at each coordinates (stored as one batch in vector)
@@ -68,7 +68,7 @@ public:
 	template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT, size_t N>
 	std::vector<objT> DeletionWrapper_SequenceGenerator(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, long long int& id, std::array<coordT, N>& parameterArray) const;
 
-	// Function expects SQUARE quad tree filled with elements and filled vector representing the same state.
+	// Function expects SQUARE quadtree filled with elements and filled vector representing the same state.
 	// Random element from random batch is chosen and deleted (according to its type) until no element remains.
 	template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 	bool TestDeletion(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, std::vector<std::vector<TestElement<DIM, objT, coordT>>>& testElements) const;
@@ -84,15 +84,15 @@ public:
 	template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT, size_t N>
 	bool RelocationWrapper_SequenceGenerator(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, long long int& id, std::array<coordT, N>& firstParameterArray, std::array<coordT, N>& secondParameterArray) const;
 
-	// Function expects SQUARE quad tree filled with elements and filled vector representing the same state.
+	// Function expects SQUARE quadtree filled with elements and filled vector representing the same state.
 	// Elements are going to be relocated using several strategies.
 	// 1) Relocation of fixed number of elements to invalid target coordinates. (Invalid source coordinates are present by default from the insertion test).
 	// 2) Relocation of elementCount/4 elements into new coordinates.
 	//    - Random element from random batch is chosen and relocated (according to its type).
 	// 3) Relocation of elementCount/4 elements into existing coordinates.
 	//    - Random element from random batch is chosen and relocated (according to its type).
-	// It is possible for this function to return succes even though there might be errors because
-	// the quad tree relocation function does not return sufficient info. So this call should always be
+	// It is possible for this function to return success even though there might be errors because
+	// the quadtree relocation function does not return sufficient info. So this call should always be
 	// followed by the deletion test.
 	template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 	bool TestRelocation(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, std::vector<std::vector<TestElement<DIM, objT, coordT>>>& testElements) const;
@@ -108,14 +108,14 @@ public:
 	template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT, size_t N>
 	std::vector<objT> LocationQueryWrapper_SequenceGenerator(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, std::array<coordT, N>& parameterArray) const;
 
-	// Function expects SQUARE quad tree filled with elements and filled vector representing the same state.
+	// Function expects SQUARE quadtree filled with elements and filled vector representing the same state.
 	// Elements are going to be queried using several strategies.
 	// 1) Random point and ND queries.
 	// 2) Random point and ND queries where coordinates are rounded to the nearest integer.
 	template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 	bool TestLocationQueries(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, std::vector<std::vector<TestElement<DIM, objT, coordT>>>& testElements) const;
 
-	// Perfoms tests of location queries' edge cases (vertex touch, edge touch, etc.).
+	// Performs tests of location queries' edge cases (vertex touch, edge touch, etc.).
 	bool TestLocationQueriesEdgeCases() const;
 
 
@@ -145,7 +145,7 @@ public:
 	template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT, size_t N>
 	std::vector<std::pair<coordT, objT>> DistanceQueryRadiusWrapper_SequenceGenerator(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, coordT radius, std::array<coordT, N>& parameterArray) const;
 
-	// Function expects SQUARE quad tree filled with elements and filled vector representing the same state.
+	// Function expects SQUARE quadtree filled with elements and filled vector representing the same state.
 	// Test chooses a random point and tests all distance queries with it as a starting point.
 	template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 	bool TestDistanceQueries(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, std::vector<std::vector<TestElement<DIM, objT, coordT>>>& testElements) const;
@@ -156,16 +156,16 @@ public:
 
 	// Automatic ray query tests.
 
-	// Function expects SQUARE quad tree filled with elements and filled vector representing the same state.
-	// Test generates random 2D rays and compares the quad tree result with brute force approach.
+	// Function expects SQUARE quadtree filled with elements and filled vector representing the same state.
+	// Test generates random 2D rays and compares the quadtree result with brute force approach.
 	template<size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 	bool TestRayQuery_2D(QuadTree<2, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, std::vector<std::vector<TestElement<2, objT, coordT>>>& testElements) const;
 
 	// Performs tests of 2D ray query's edge cases (vertex touch, edge touch).
 	bool TestRayQueryEdgeCases_2D() const;
 
-	// Function expects SQUARE quad tree filled with elements and filled vector representing the same state.
-	// Test generates random 3D rays and compares the quad tree result with brute force approach.
+	// Function expects SQUARE quadtree filled with elements and filled vector representing the same state.
+	// Test generates random 3D rays and compares the quadtree result with brute force approach.
 	template<size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 	bool TestRayQuery_3D(QuadTree<3, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, std::vector<std::vector<TestElement<3, objT, coordT>>>& testElements) const;
 
@@ -175,13 +175,13 @@ public:
 
 	// General test functions.
 
-	// General function performing all the quad tree operation tests.
+	// General function performing all the quadtree operation tests.
 	bool TestTreeOperations() const;
 
-	// Performs tests of quad tree's copy/move constructors/assignments.
+	// Performs tests of quadtree's copy/move constructors/assignments.
 	bool TestTreeConstruction() const;
 
-	// Fuction that runs all available tests.
+	// Function that runs all available tests.
 	bool TestTree() const;
 };
 
@@ -242,7 +242,7 @@ bool QuadTreeTester::TestInsertion(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coord
 	// Even those cases should be valid and stable however.
 	double boundaryMaxWidth = 100.0;
 	std::uniform_real_distribution<double> uniformRealDistributionBoundary(0, std::nextafter(boundaryMaxWidth, std::numeric_limits<double>::max()));
-	// Coordinate generator for random positions. Assumes that quad tree is a square. Overhang is arbitrary.
+	// Coordinate generator for random positions. Assumes that quadtree is a square. Overhang is arbitrary.
 	double overhang = 20.0;
 	std::uniform_real_distribution<double> uniformRealDistributionCoordinate(quadTree.GetBoundary(1, true) - overhang, std::nextafter(quadTree.GetBoundary(1, false) + overhang, std::numeric_limits<double>::max()));
 	// Generic bool generator.
@@ -602,7 +602,7 @@ bool QuadTreeTester::TestDeletion(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT
 	std::mt19937_64 randomNumberGenerator(seed);
 	// Random size_t.
 	std::uniform_int_distribution<size_t> uniformIntDistributionRandomSizet(0, std::numeric_limits<size_t>::max());
-	// Coordinate generator for random positions. Assumes that quad tree is a square.
+	// Coordinate generator for random positions. Assumes that quadtree is a square.
 	std::uniform_real_distribution<double> uniformRealDistributionCoordinate(quadTree.GetBoundary(1, true), std::nextafter(quadTree.GetBoundary(1, false), std::numeric_limits<double>::max()));
 
 
@@ -751,7 +751,7 @@ bool QuadTreeTester::TestDeletion(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT
 				// (Coordinates must be checked in a case there is a numerical error in this batch and the elements do not lie exactly at the same coordinates.)
 				auto partitionIt = std::partition(currentBatch.begin(), currentBatch.end(), [&currentElement](TestElement<DIM, objT, coordT>& element){return element.isPoint == currentElement.isPoint && element.coordinates == currentElement.coordinates ? !true : !false;});
 
-				// Number of removed elements from the batch must be the same as number of elements removed from the quad tree.
+				// Number of removed elements from the batch must be the same as number of elements removed from the quadtree.
 				if (static_cast<size_t>(currentBatch.end() - partitionIt) != returnVector.size())
 				{
 					deletionSuccessful = false;
@@ -872,7 +872,7 @@ bool QuadTreeTester::TestDeletion(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT
 	}
 
 
-	// At the end of the deletion, both the testElements vector and the quad tree have to be empty.
+	// At the end of the deletion, both the testElements vector and the quadtree have to be empty.
 	deletionSuccessful &= testElements.empty() == true;
 	deletionSuccessful &= quadTree.Size() == 0;
 
@@ -923,7 +923,7 @@ bool QuadTreeTester::TestRelocation(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coor
 	std::uniform_real_distribution<double> uniformRealDistributionBoundary(0, std::nextafter(boundaryMaxWidth, std::numeric_limits<double>::max()));
 	// Random size_t.
 	std::uniform_int_distribution<size_t> uniformIntDistributionRandomSizet(0, std::numeric_limits<size_t>::max());
-	// Coordinate generator for random positions. Assumes that quad tree is a square.
+	// Coordinate generator for random positions. Assumes that quadtree is a square.
 	std::uniform_real_distribution<double> uniformRealDistributionCoordinate(quadTree.GetBoundary(1, true), std::nextafter(quadTree.GetBoundary(1, false), std::numeric_limits<double>::max()));
 
 
@@ -1053,7 +1053,7 @@ bool QuadTreeTester::TestRelocation(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coor
 		{
 			bool standardGeneration = true;
 
-			// 25% of the time, the random target coordinates are artifically generated
+			// 25% of the time, the random target coordinates are artificially generated
 			// close to the source coordinates to test relocation within a single node.
 			if (randomBatchIndex % 4 == 0)
 			{
@@ -1545,7 +1545,7 @@ bool QuadTreeTester::TestLocationQueries(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH,
 {
 	bool testSuccessful = true;
 
-	// Quad tree is assumed to be a square.
+	// Quadtree is assumed to be a square.
 
 	// Random generators.
 	unsigned int seed = 1;
@@ -1661,7 +1661,7 @@ bool QuadTreeTester::TestLocationQueries(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH,
 		}
 
 
-		// For point query, min and max of the query window are the asme as midpoint.
+		// For point query, min and max of the query window are the same as midpoint.
 		for (size_t j = 0; j < DIM; ++j)
 		{
 			queryBoundaries[2*j] = queryMidpoint[j];
@@ -1928,7 +1928,7 @@ bool QuadTreeTester::TestLocationQueriesEdgeCases() const
 {
 	bool testSuccessful = true;
 
-	// 2^4 + 1, so that the inserted elements lie exatly on the boundaries of nodes.
+	// 2^4 + 1, so that the inserted elements lie exactly on the boundaries of nodes.
 	size_t elementsPerDimension = 17;
 
 	// Distance between elements.
@@ -1938,8 +1938,8 @@ bool QuadTreeTester::TestLocationQueriesEdgeCases() const
 	long long int nextId = 1;
 
 
-	// Quad trees have to be square.
-	// All queries are geometricaly constructed in such a way, that there always
+	// Quadtrees have to be square.
+	// All queries are geometrically constructed in such a way, that there always
 	// will be exactly one intersecting element.
 
 
@@ -2151,7 +2151,7 @@ std::vector<std::pair<coordT, objT>> QuadTreeTester::DistanceQueryRadiusWrapper_
 template<size_t DIM, size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 bool QuadTreeTester::TestDistanceQueries(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, std::vector<std::vector<TestElement<DIM, objT, coordT>>>& testElements) const
 {
-	// Square quad tree is expected.
+	// Square quadtree is expected.
 
 	bool testSuccessful = true;
 
@@ -2190,7 +2190,7 @@ bool QuadTreeTester::TestDistanceQueries(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH,
 		return returnVector;
 	};
 
-	// Veryfies that the the result from quad tree and test elements is the same.
+	// Verifies that the the result from quadtree and test elements is the same.
 	auto verifyResult = [](const std::vector<std::pair<coordT, objT>>& quadTreeVector, coordT radius, const std::vector<std::pair<coordT, objT>>& testElementsVector)
 	{
 		coordT epsilon = 0.00001;
@@ -2251,7 +2251,7 @@ bool QuadTreeTester::TestDistanceQueries(QuadTree<DIM, MAX_CAP, objT, MAX_DEPTH,
 			}
 		}
 
-		// There are always elements in the tree, so the only possiblity how can the quadTreeVector be empty
+		// There are always elements in the tree, so the only possibility how can the quadTreeVector be empty
 		// is when the radius query contained no elements. In that chase the distance to the closest element
 		// has to be bigger than the given radius - error otherwise.
 		if (vectorMatches == true && quadTreeVector.empty() == true && !((radius - epsilon)*(radius - epsilon) < testElementsVector.front().first))
@@ -2373,7 +2373,7 @@ bool QuadTreeTester::TestRadiusQueryEdgeCases() const
 {
 	bool testSuccessful = true;
 
-	// All queries are geometricaly constructed in such a way, that there always
+	// All queries are geometrically constructed in such a way, that there always
 	// will be exactly one element returned.
 
 	// 2D, 1 capacity, only points inside.
@@ -2439,7 +2439,7 @@ bool QuadTreeTester::TestRadiusQueryEdgeCases() const
 template<size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 bool QuadTreeTester::TestRayQuery_2D(QuadTree<2, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, std::vector<std::vector<TestElement<2, objT, coordT>>>& testElements) const
 {
-	// Square quad tree is expected.
+	// Square quadtree is expected.
 
 	bool testSuccessful = true;
 
@@ -2519,7 +2519,7 @@ bool QuadTreeTester::TestRayQuery_2D(QuadTree<2, MAX_CAP, objT, MAX_DEPTH, coord
 		// Control result based on testElements is calculated.
 		testElementsVector = findElementsIntersectingRay(rayStartPoint, rayEndPoint);
 
-		// Quad tree ray test.
+		// Quadtree ray test.
 		quadTreeVector = quadTree.RayQuery(rayStartPoint[0], rayStartPoint[1], rayEndPoint[0], rayEndPoint[1]);
 
 		testSuccessful &= quadTree.ValidateTree();
@@ -2548,7 +2548,7 @@ bool QuadTreeTester::TestRayQuery_2D(QuadTree<2, MAX_CAP, objT, MAX_DEPTH, coord
 template<size_t MAX_CAP, typename objT, int MAX_DEPTH, typename coordT>
 bool QuadTreeTester::TestRayQuery_3D(QuadTree<3, MAX_CAP, objT, MAX_DEPTH, coordT>& quadTree, std::vector<std::vector<TestElement<3, objT, coordT>>>& testElements) const
 {
-	// Square quad tree is expected.
+	// Square quadtree is expected.
 
 	bool testSuccessful = true;
 
@@ -2630,7 +2630,7 @@ bool QuadTreeTester::TestRayQuery_3D(QuadTree<3, MAX_CAP, objT, MAX_DEPTH, coord
 		// Control result based on testElements is calculated.
 		testElementsVector = findElementsIntersectingRay(rayStartPoint, rayEndPoint);
 
-		// Quad tree ray test.
+		// Quadtree ray test.
 		quadTreeVector = quadTree.RayQuery(rayStartPoint[0], rayStartPoint[1], rayStartPoint[2], rayEndPoint[0], rayEndPoint[1], rayEndPoint[2]);
 
 		testSuccessful &= quadTree.ValidateTree();
@@ -2660,7 +2660,7 @@ bool QuadTreeTester::TestRayQueryEdgeCases_2D() const
 {
 	bool testSuccessful = true;
 
-	// All queries are geometricaly constructed in such a way, that there always
+	// All queries are geometrically constructed in such a way, that there always
 	// will be exactly one element returned.
 
 	// 2D, 1 capacity
@@ -2760,7 +2760,7 @@ bool QuadTreeTester::TestRayQueryEdgeCases_3D() const
 {
 	bool testSuccessful = true;
 
-	// All queries are geometricaly constructed in such a way, that there always
+	// All queries are geometrically constructed in such a way, that there always
 	// will be exactly one element returned.
 
 	// 3D, 1 capacity
