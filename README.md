@@ -1,4 +1,4 @@
-# N-d Quadtree
+# NDQuadtree
 
 C++ implementation of an N-dimensional quadtree with additional features.
 
@@ -16,7 +16,7 @@ A standard quadtree stores only point elements, but that is not always sufficien
 
 ### Multiple elements at the same position
 
-Multiple objects can be stored at the same coordinates in space. Thus, the quadtree should be able to handle this situation as well. Every insertion, deletion, or relocation operation can optionally take an ID along with the object's coordinates. This way, the correct element can always be found.
+A reasonable requirement is for multiple objects to be stored at the same coordinates in space. Thus, the quadtree should be able to handle this situation as well. Every insertion, deletion, or relocation operation can optionally take an ID along with the object's coordinates. This way, the correct element can always be found.
 
 ### Relocation
 
@@ -32,7 +32,7 @@ Sometimes, instead of finding elements within a given region, it is useful to fi
 
 ### Ray query
 
-The quadtree structure can also be used to find elements intersected by a ray. Other techniques, such as [bounding volume hierarchies](https://en.wikipedia.org/wiki/Bounding_volume_hierarchy), are commonly used for this purpose and come with their own benefits and challenges. Although this is not the most efficient way to perform a ray query, the performance can be quite acceptable when the number of intersecting elements is small. This is especially true because it avoids the need to construct a separate data structure. The implementation begins by testing the intersection of a given ray with the boundaries of the quadtree's root node. If they intersect, the test is performed recursively on the node's child nodes. Otherwise, the node is discarded. This process continues until a leaf node is reached. Then, the elements themselves are tested for the intersection with the ray. This query is implemented only for the 2D and 3D cases because generalizing the ray intersection algorithm is not trivial.
+The quadtree structure can also be used to find elements intersected by a ray. Other techniques, such as [bounding volume hierarchies](https://en.wikipedia.org/wiki/Bounding_volume_hierarchy), are commonly used for this purpose and come with their own benefits and challenges. Although this is not the most efficient way to perform a ray query, the performance can be quite acceptable when the number of intersecting elements is small. The implementation begins by testing the intersection of a given ray with the boundaries of the quadtree's root node. If they intersect, the test is performed recursively on the node's child nodes. Otherwise, the node is discarded. This process continues until a leaf node is reached. Then, the elements themselves are tested for the intersection with the ray. This query is implemented only for the 2D and 3D cases because generalizing the ray intersection algorithm is not trivial.
 
 ### Memory reuse
 
@@ -56,4 +56,3 @@ Ing. Tomáš Jarůšek \[[LinkedIn](https://www.linkedin.com/in/tomáš-jarůše
 ## License
 
 This project is licensed under the GNU GPLv3 License - see the LICENSE.md file for details.
-	
