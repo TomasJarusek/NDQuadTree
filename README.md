@@ -49,7 +49,7 @@ The implementation was compiled and tested on:
 
 Floating-point equality is tested in this project, but not when comparing the results of calculations, so disabling -Wfloat-equal warnings is justified here.
 
-## Authors
+## Author
 
 Ing. Tomáš Jarůšek \[[LinkedIn](https://www.linkedin.com/in/tomáš-jarůšek-7a765284)\]
 
