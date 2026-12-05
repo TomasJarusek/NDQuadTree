@@ -38,6 +38,14 @@ The quadtree structure can also be used to find elements intersected by a ray. O
 
 As elements are inserted, deleted, and relocated, the tree structure changes as well, resulting in a large number of heap allocations and deallocations. To address this issue, a helper class called PointerManager was implemented. Instead of deallocating memory that is no longer needed, the pointer is stored in this class for later reuse. Whenever a new allocation is required, the pointer is reused, and a new object is constructed at that memory location using placement new.
 
+### Showcase
+
+#### Quadtree Video
+[![Quadtree](Quadtree.png)](https://www.youtube.com/watch?v=Lq2NmKvXdqA)
+
+#### Octree Video
+[![Octree](Octree.png)](https://www.youtube.com/watch?v=oLElp-Geyj0)
+
 ## Dependencies, installation and execution
 
 The NDQuadTree implementation uses only the standard library, so no external dependencies are required. It can be used by including the QuadTree.h header.
